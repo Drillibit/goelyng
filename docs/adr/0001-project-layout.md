@@ -8,9 +8,19 @@ Date: 2026-06-14
 a directory structure that holds a binary entrypoint plus growing internal code.›
 
 ## Options considered
-- **cmd/ + internal/** — We use internal since go compiler enforces a rule on the imports. Package can only be imported by a module rooted at the directory containing internal. 
-- cmd  mian.go serves as entry point, it loads configs and dependencies. All the logic should be contained within the internal folder. Creating tests for main.go is nearly impossible.
-- flat structure is a simple one but it makes us operate under assumption the everything is accesable 
-- from the outside, making changes within harder.
+- cmd/ + internal/ — entrypoints under cmd/, all real code under internal/.
+- flat — everything in the root package, main.go at root.
+- pkg/ + cmd/ — like the first, but exposes a public pkg/ for external importers.
 
+## Decision
+We chose cmd/ + internal/. The Go compiler enforces an import rule on internal/:
+a package there can only be imported by code rooted at the directory containing
+internal/ — anyone outside the module gets a compile error. main.go stays thin
+(loads config + dependencies, starts the server); all logic lives in internal/,
+which keeps it testable since package main is nearly impossible to test.
 
+## Consequences
+- internal/ packages can never be imported by other modules.
+- Adding a second binary later (cmd/migrate, cmd/worker) is cheap — each is a
+  thin main reusing the same internal/ packages.
+- Slightly more directory nesting today.
