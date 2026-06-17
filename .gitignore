@@ -1,0 +1,19 @@
+# Compiled binaries / build output
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+
+# Coverage
+coverage.out
+coverage.html
+
+# Local env / secrets — never commit these
+.env
+.env.local
+*.local.env
+
+# OS / editor cruft
+.DS_Store
+*.swp

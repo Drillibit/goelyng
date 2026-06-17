@@ -4,8 +4,9 @@ Status: Accepted
 Date: 2026-06-14
 
 ## Context
-‹What were we deciding? One or two sentences: we're starting goelyng and need
-a directory structure that holds a binary entrypoint plus growing internal code.›
+We're starting goelyng and need a layout that holds a thin binary entrypoint
+plus growing internal code, and will later host more than one binary (worker,
+migrate).
 
 ## Options considered
 - cmd/ + internal/ — entrypoints under cmd/, all real code under internal/.
